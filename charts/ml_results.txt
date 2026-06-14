@@ -1,0 +1,25 @@
+SpaceX Landing Prediction - ML Results Summary
+=======================================================
+
+Model: Logistic Regression
+  Best params   : {'C': 0.01, 'penalty': 'l2', 'solver': 'lbfgs'}
+  Best CV score : 0.8464
+  Test accuracy : 0.8333
+
+Model: SVM
+  Best params   : {'C': np.float64(1.0), 'gamma': np.float64(0.03162277660168379), 'kernel': 'sigmoid'}
+  Best CV score : 0.8482
+  Test accuracy : 0.8333
+
+Model: Decision Tree
+  Best params   : {'criterion': 'gini', 'max_depth': 14, 'max_features': 'sqrt', 'min_samples_leaf': 1, 'min_samples_split': 5, 'splitter': 'random'}
+  Best CV score : 0.8911
+  Test accuracy : 0.8333
+
+Model: KNN
+  Best params   : {'algorithm': 'auto', 'n_neighbors': 10, 'p': 1}
+  Best CV score : 0.8482
+  Test accuracy : 0.8333
+
+-------------------------------------------------------
+BEST MODEL: Logistic Regression  (Test accuracy = 0.8333)

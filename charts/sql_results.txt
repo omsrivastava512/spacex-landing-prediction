@@ -1,0 +1,115 @@
+SpaceX SQL Analysis Results
+======================================================================
+
+--- 1. Unique Launch Sites ---
+SQL: SELECT DISTINCT Launch_Site FROM SPACEXTABLE
+
+ Launch_Site
+ CCAFS LC-40
+ VAFB SLC-4E
+  KSC LC-39A
+CCAFS SLC-40
+
+----------------------------------------------------------------------
+
+--- 2. First 5 records where launch site begins with 'CCA' ---
+SQL: SELECT * FROM SPACEXTABLE WHERE Launch_Site LIKE 'CCA%' LIMIT 5
+
+      Date Time (UTC) Booster_Version Launch_Site                                                       Payload  PAYLOAD_MASS__KG_     Orbit        Customer Mission_Outcome     Landing_Outcome
+2010-06-04   18:45:00  F9 v1.0  B0003 CCAFS LC-40                          Dragon Spacecraft Qualification Unit                  0       LEO          SpaceX         Success Failure (parachute)
+2010-12-08   15:43:00  F9 v1.0  B0004 CCAFS LC-40 Dragon demo flight C1, two CubeSats, barrel of Brouere cheese                  0 LEO (ISS) NASA (COTS) NRO         Success Failure (parachute)
+2012-05-22    7:44:00  F9 v1.0  B0005 CCAFS LC-40                                         Dragon demo flight C2                525 LEO (ISS)     NASA (COTS)         Success          No attempt
+2012-10-08    0:35:00  F9 v1.0  B0006 CCAFS LC-40                                                  SpaceX CRS-1                500 LEO (ISS)      NASA (CRS)         Success          No attempt
+2013-03-01   15:10:00  F9 v1.0  B0007 CCAFS LC-40                                                  SpaceX CRS-2                677 LEO (ISS)      NASA (CRS)         Success          No attempt
+
+----------------------------------------------------------------------
+
+--- 3. Total payload mass carried by NASA (CRS) ---
+SQL: SELECT SUM(PAYLOAD_MASS__KG_) AS Total_Payload_Mass FROM SPACEXTABLE WHERE Customer = 'NASA (CRS)'
+
+ Total_Payload_Mass
+              45596
+
+----------------------------------------------------------------------
+
+--- 4. Average payload mass carried by F9 v1.1 booster ---
+SQL: SELECT AVG(PAYLOAD_MASS__KG_) AS Avg_Payload_Mass FROM SPACEXTABLE WHERE Booster_Version LIKE 'F9 v1.1%'
+
+ Avg_Payload_Mass
+      2534.666667
+
+----------------------------------------------------------------------
+
+--- 5. Date of first successful landing on ground pad ---
+SQL: SELECT MIN(Date) AS First_Ground_Pad_Success FROM SPACEXTABLE WHERE Landing_Outcome = 'Success (ground pad)'
+
+First_Ground_Pad_Success
+              2015-12-22
+
+----------------------------------------------------------------------
+
+--- 6. Boosters with success on drone ship (payload 4000-6000 kg) ---
+SQL: SELECT Booster_Version FROM SPACEXTABLE WHERE Landing_Outcome = 'Success (drone ship)' AND PAYLOAD_MASS__KG_ BETWEEN 4000 AND 6000
+
+Booster_Version
+    F9 FT B1022
+    F9 FT B1026
+ F9 FT  B1021.2
+ F9 FT  B1031.2
+
+----------------------------------------------------------------------
+
+--- 7. Total successful and failure mission outcomes ---
+SQL: SELECT Mission_Outcome, COUNT(*) AS Count FROM SPACEXTABLE GROUP BY Mission_Outcome
+
+                 Mission_Outcome  Count
+             Failure (in flight)      1
+                         Success     98
+                        Success       1
+Success (payload status unclear)      1
+
+----------------------------------------------------------------------
+
+--- 8. Booster versions that carried max payload mass ---
+SQL: SELECT Booster_Version, PAYLOAD_MASS__KG_ FROM SPACEXTABLE WHERE PAYLOAD_MASS__KG_ = (SELECT MAX(PAYLOAD_MASS__KG_) FROM SPACEXTABLE)
+
+Booster_Version  PAYLOAD_MASS__KG_
+  F9 B5 B1048.4              15600
+  F9 B5 B1049.4              15600
+  F9 B5 B1051.3              15600
+  F9 B5 B1056.4              15600
+  F9 B5 B1048.5              15600
+  F9 B5 B1051.4              15600
+  F9 B5 B1049.5              15600
+ F9 B5 B1060.2               15600
+ F9 B5 B1058.3               15600
+  F9 B5 B1051.6              15600
+  F9 B5 B1060.3              15600
+ F9 B5 B1049.7               15600
+
+----------------------------------------------------------------------
+
+--- 9. Failed drone ship landings in 2015 (month-level detail) ---
+SQL: SELECT Landing_Outcome, Date, Booster_Version FROM SPACEXTABLE WHERE Date LIKE '2015%' AND Landing_Outcome = 'Failure (drone ship)'
+
+     Landing_Outcome       Date Booster_Version
+Failure (drone ship) 2015-01-10   F9 v1.1 B1012
+Failure (drone ship) 2015-04-14   F9 v1.1 B1015
+
+----------------------------------------------------------------------
+
+--- 10. Landing outcome ranking (2010-06-04 to 2017-03-20) ---
+SQL: SELECT Landing_Outcome, COUNT(*) AS cnt FROM SPACEXTABLE WHERE Date BETWEEN '2010-06-04' AND '2017-03-20' GROUP BY Landing_Outcome ORDER BY cnt DESC
+
+       Landing_Outcome  cnt
+            No attempt   10
+  Success (drone ship)    5
+  Failure (drone ship)    5
+  Success (ground pad)    3
+    Controlled (ocean)    3
+  Uncontrolled (ocean)    2
+   Failure (parachute)    2
+Precluded (drone ship)    1
+
+----------------------------------------------------------------------
+
