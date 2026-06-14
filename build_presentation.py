@@ -22,8 +22,9 @@ os.makedirs(OUTPUT_DIR, exist_ok=True)
 
 OUTPUT_FILE = os.path.join(OUTPUT_DIR, "Data_Science_Capstone_Project_Report.pptx")
 
-# GitHub URL placeholder -- user will replace with their actual repo URL
-GITHUB_URL = "https://github.com/Om-Srivastava/spacex-landing-prediction"
+# GitHub URL corrected with username 'omsrivastava512' as requested by the user.
+# Using this constant to ensure consistency on the 1st and last slides.
+GITHUB_URL = "https://github.com/omsrivastava512/spacex-landing-prediction"
 
 # Color scheme -- professional dark navy theme
 DARK_BG    = RGBColor(0x0F, 0x0F, 0x23)  # very dark navy
@@ -249,7 +250,7 @@ bullets = [
     "TOOLS: Python requests, pandas, json_normalize",
 ]
 add_bullet_slide(slide, bullets, font_size=14)
-add_github_footer(slide)
+# Removed footer from intermediate slides per user request to avoid flooding the presentation.
 print("[4/23] Data Collection - API")
 
 # ── Slide 5: Data Collection - Web Scraping ────────────────────────────────
@@ -279,7 +280,7 @@ bullets = [
     "TOOLS: Python requests, BeautifulSoup4, pandas",
 ]
 add_bullet_slide(slide, bullets, font_size=13)
-add_github_footer(slide)
+# Removed footer from intermediate slides per user request to avoid flooding the presentation.
 print("[5/23] Data Collection - Web Scraping")
 
 # ── Slide 6: Data Wrangling ────────────────────────────────────────────────
@@ -308,7 +309,7 @@ bullets = [
     "RESULT: 90 records x 83 features (one-hot encoded), ready for modeling",
 ]
 add_bullet_slide(slide, bullets, font_size=13)
-add_github_footer(slide)
+# Removed footer from intermediate slides per user request to avoid flooding the presentation.
 print("[6/23] Data Wrangling")
 
 # ── Slide 7: EDA with Visualization ───────────────────────────────────────
@@ -335,7 +336,7 @@ bullets = [
     "TOOLS: matplotlib, seaborn (catplot, barplot, lineplot)",
 ]
 add_bullet_slide(slide, bullets, font_size=13)
-add_github_footer(slide)
+# Removed footer from intermediate slides per user request to avoid flooding the presentation.
 print("[7/23] EDA Visualization Methodology")
 
 # ── Slide 8: EDA with SQL ────────────────────────────────────────────────
@@ -360,7 +361,7 @@ bullets = [
     "TOOLS: SQLite, pandas, IPython SQL magic (%sql)",
 ]
 add_bullet_slide(slide, bullets, font_size=13)
-add_github_footer(slide)
+# Removed footer from intermediate slides per user request to avoid flooding the presentation.
 print("[8/23] EDA SQL Methodology")
 
 # ── Slide 9: Interactive Visual Analytics ─────────────────────────────────
@@ -387,7 +388,7 @@ bullets = [
     "TOOLS: Folium, Plotly Dash, Haversine formula",
 ]
 add_bullet_slide(slide, bullets, font_size=13)
-add_github_footer(slide)
+# Removed footer from intermediate slides per user request to avoid flooding the presentation.
 print("[9/23] Interactive Analytics")
 
 # ── Slides 10-12: EDA Visualization Results ───────────────────────────────
